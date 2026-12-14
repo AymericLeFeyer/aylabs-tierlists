@@ -1,41 +1,36 @@
-// Classement d'un onglet (Domotique, Homelab) : lignes, réserve par année, masqués de l'onglet, écartés.
-import { useMemo, useState } from 'react';
-import { Navigate, useParams } from 'react-router';
-import { ChevronDown, Download, Eye, EyeOff, Plus, RotateCcw, Undo2, X } from 'lucide-react';
+// La tier list : lignes S → D fixes, réserve par année, écartés.
+import { useMemo, useState, type ReactNode } from 'react';
+import { ChevronDown, Download, History, RotateCcw, Undo2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { cx, Empty, PageHeader, Panel } from 'vibe-design';
 import { DropZone, Tile } from '../components/Tile';
-import { EditableRows } from '../components/TierRows';
-import { boardSlug, freshRows, uid, UPLOAD_URL, useStore } from '../store';
-import type { Product, Row } from '../types';
+import { RankRows } from '../components/TierRows';
+import { UPLOAD_URL, usePreviousRanks, useStore } from '../store';
+import type { Product, TierState } from '../types';
+
+/** Pastilles de l'en-tête : interrupteurs et export, tous à la même hauteur. */
+const pill = 'chip h-7 cursor-pointer gap-1.5 px-3 transition';
 
 export function RankPage() {
-  const { board: slug } = useParams();
   const store = useStore();
   const { state, update, products, move, snapshot } = store;
+  const previous = usePreviousRanks();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
-  const board = state.boards.find((b) => boardSlug(b.name) === slug);
 
+  const board = state.boards[0];
   const taken = useMemo(() => new Set([...state.boards.flatMap((b) => b.rows.flatMap((r) => r.items)), ...state.excluded]), [state]);
   const categories = useMemo(() => [...new Set(products.map((p) => p.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr')), [products]);
   const years = useMemo(() => [...new Set(products.map((p) => (p.year ?? 'Sans date').toString()))], [products]);
 
-  if (!store.ready) return <Empty>Chargement des fiches…</Empty>;
-  if (!board) return <Navigate to={`/${boardSlug(state.boards[0].name)}`} replace />;
+  if (!store.ready || !board) return <Empty>Chargement des fiches…</Empty>;
 
   const q = query.trim().toLowerCase();
-  const boardId = board.id;
-  // masqués : propres à cet onglet ; un produit masqué ici reste proposé dans l'autre
-  const hiddenHere = new Set(board.hidden);
-  const free = (p: Product) => !taken.has(p.slug) && !hiddenHere.has(p.slug);
+  const free = (p: Product) => !taken.has(p.slug);
   const visible = (p: Product) => free(p) && (!category || p.category === category) && (!q || `${p.title} ${p.category}`.toLowerCase().includes(q));
   const shown = products.filter(visible);
   const filtering = !!(q || category);
-  const hideAction = (slug: string) => ({ icon: <EyeOff size={12} />, title: `Masquer dans ${board.name} (pas concerné)`, tone: 'hud' as const, run: () => move(slug, { kind: 'hidden', boardId }) });
   const excludeAction = (slug: string) => ({ icon: <X size={12} />, title: 'Écarter ce produit (je n\'en parle pas)', run: () => move(slug, { kind: 'excluded' }) });
-  const editBoard = (fn: (rows: Row[]) => Row[] | void) =>
-    update((s) => { const b = s.boards.find((x) => x.id === boardId)!; const r = fn(b.rows); if (r) b.rows = r; });
 
   const exportJson = () => {
     const data = snapshot();
@@ -46,21 +41,21 @@ export function RankPage() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast.success(`${file} téléchargé`, {
-      description: 'Dépose-le dans le dossier history/ du dépôt aylabs-tierlists. Il apparaîtra dans l\'Historique après « Mettre à jour ».',
+      description: 'Dépose-le dans le dossier history/ du dépôt aylabs-tierlists. Il apparaîtra dans l\'Historique après « git pull ».',
       action: { label: 'Ouvrir GitHub', onClick: () => window.open(UPLOAD_URL, '_blank', 'noopener') },
       duration: 20_000,
     });
   };
 
-  const toggle = (key: 'showNames' | 'showYears', label: string) => (
-    <button type="button" onClick={() => update((s) => { s[key] = !s[key]; })} aria-pressed={state[key]}
-      className={cx('chip cursor-pointer', state[key] ? 'border-hud/50 bg-hud/10 text-hud' : 'border-line text-muted')}>{label}</button>
+  const toggle = (key: keyof Pick<TierState, 'showNames' | 'showYears' | 'showHistory'>, label: ReactNode, title: string) => (
+    <button type="button" onClick={() => update((s) => { s[key] = !s[key]; })} aria-pressed={state[key]} title={title}
+      className={cx(pill, state[key] ? 'border-hud/50 bg-hud/10 text-hud' : 'border-line text-muted hover:text-text')}>{label}</button>
   );
 
   return (
     <div className="space-y-5">
       <PageHeader
-        kicker={`Tier list · ${board.name}`}
+        kicker="Tier list · Domotique"
         title={
           <h1
             key={state.title}
@@ -75,26 +70,23 @@ export function RankPage() {
         }
         right={
           <>
-            {toggle('showNames', 'Noms')}
-            {toggle('showYears', 'Années')}
-            <button type="button" className="btn btn-primary" onClick={exportJson} title="Télécharge le classement (deux onglets) en JSON pour l'historique">
-              <Download size={15} />Exporter le JSON
+            {toggle('showNames', 'Noms', 'Afficher le nom sous chaque produit')}
+            {toggle('showYears', 'Années', 'Afficher l\'année de test sur chaque produit')}
+            {toggle('showHistory', <><History size={12} />Historique</>, 'Révéler le classement de la dernière tier list sur les produits déjà classés')}
+            <button type="button" onClick={exportJson} title="Télécharge le classement en JSON pour l'historique"
+              className={cx(pill, 'border-hud/50 bg-hud/15 text-hud hover:bg-hud/25')}>
+              <Download size={12} />Exporter le JSON
             </button>
           </>
         }
       />
 
       <div>
-        <EditableRows board={board} />
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          <button type="button" className="btn" onClick={() => editBoard((rows) => { rows.push({ id: uid(), label: 'Nouvelle', color: '#c9c9c9', items: [] }); })}><Plus size={14} />Ajouter une ligne</button>
-          <div className="flex-1" />
+        <RankRows board={board} />
+        <div className="mt-2.5 flex justify-end">
           <button type="button" className="btn" onClick={() => {
-            if (confirm(`Renvoyer en bas tous les produits de l'onglet ${board.name} ? Les lignes sont conservées.`)) editBoard((rows) => { rows.forEach((r) => { r.items = []; }); });
-          }}><RotateCcw size={14} />Vider cet onglet</button>
-          <button type="button" className="btn" onClick={() => {
-            if (confirm(`Remplacer les lignes de l'onglet ${board.name} par S, A, B, C, D ? Ses produits retournent en bas.`)) editBoard(() => freshRows());
-          }}>Lignes par défaut</button>
+            if (confirm('Renvoyer en bas tous les produits classés ?')) update((s) => { s.boards[0].rows.forEach((r) => { r.items = []; }); });
+          }}><RotateCcw size={14} />Vider la tier list</button>
         </div>
       </div>
 
@@ -108,16 +100,19 @@ export function RankPage() {
             </select>
             <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filtrer…" className="w-44 !py-1 text-[13px]" />
             {filtering && shown.length > 0 && (
-              <button type="button" className="btn !py-1 text-[12px]" title={`Masque dans ${board.name} tous les produits affichés par le filtre`}
+              <button type="button" className="btn !py-1 text-[12px]" title="Écarte tous les produits affichés par le filtre"
                 onClick={() => {
-                  if (!confirm(`Masquer dans ${board.name} les ${shown.length} produits affichés ? Ils restent proposés dans l'autre onglet.`)) return;
-                  update((s) => { const b = s.boards.find((x) => x.id === boardId)!; b.hidden.push(...shown.map((p) => p.slug).filter((x) => !b.hidden.includes(x))); });
-                }}><EyeOff size={13} />Masquer les {shown.length}</button>
+                  if (!confirm(`Écarter les ${shown.length} produits affichés ?`)) return;
+                  update((s) => { s.excluded.push(...shown.map((p) => p.slug).filter((x) => !s.excluded.includes(x))); });
+                }}><X size={13} />Écarter les {shown.length}</button>
             )}
           </>
         }
       >
-        <p className="mb-3 text-[13px] text-muted">Glisse un produit dans une ligne ; clic pour ouvrir sa fiche sur aylabs.fr. <EyeOff size={12} className="inline" /> le masque dans cet onglet seulement (pas concerné), ✕ l'écarte des deux. Pour masquer d'un coup, filtre (ex. une catégorie) puis « Masquer les N ».</p>
+        <p className="mb-3 text-[13px] text-muted">
+          Glisse un produit dans une ligne ; clic pour ouvrir sa fiche sur aylabs.fr, ✕ pour l'écarter. <History size={12} className="inline text-hud" /> : déjà classé
+          dans une tier list précédente (« Historique » en haut révèle le classement). Pour écarter d'un coup, filtre (ex. la catégorie Homelab) puis « Écarter les N ».
+        </p>
         <div className="divide-y divide-line-soft">
           {years.map((y) => {
             const all = products.filter((p) => (p.year ?? 'Sans date').toString() === y);
@@ -135,8 +130,8 @@ export function RankPage() {
                 {!closed && (
                   <DropZone id={`pool:${y}`} target={() => ({ kind: 'pool' })} className="min-h-12 rounded-lg p-1.5">
                     {list.length
-                      ? list.map((p) => <Tile key={p.slug} item={p} draggable actions={[hideAction(p.slug), excludeAction(p.slug)]} />)
-                      : [<span key="empty" className="px-1 py-2 text-[13px] text-muted">{q || category ? 'Aucun résultat' : 'Tout est classé'}</span>]}
+                      ? list.map((p) => <Tile key={p.slug} item={p} draggable previous={previous.get(p.slug)} actions={[excludeAction(p.slug)]} />)
+                      : [<span key="empty" className="px-1 py-2 text-[13px] text-muted">{filtering ? 'Aucun résultat' : 'Tout est classé'}</span>]}
                   </DropZone>
                 )}
               </section>
@@ -145,25 +140,13 @@ export function RankPage() {
         </div>
       </Panel>
 
-      <Panel title={`Masqués dans ${board.name} · ${board.hidden.length}`} accent="var(--faint)">
-        <p className="mb-3 text-[13px] text-muted">Produits non concernés par cet onglet : ils restent proposés dans l'autre. <Eye size={12} className="inline" /> pour les remettre dans la réserve, ou glisse-les dans une ligne.</p>
-        <DropZone id={`hidden:${boardId}`} target={() => ({ kind: 'hidden', boardId })} className="min-h-24 rounded-lg p-1.5 [&_img]:opacity-50">
-          {board.hidden.length
-            ? board.hidden.map((slug) => {
-              const p = store.bySlug.get(slug);
-              return p ? <Tile key={slug} item={p} draggable actions={[{ icon: <Eye size={12} />, title: 'Remettre dans la réserve', tone: 'hud', run: () => move(slug, { kind: 'pool' }) }]} /> : null;
-            })
-            : [<span key="empty" className="px-1 py-2 text-[13px] text-muted">Aucun. Survole un produit de la réserve et clique sur l'œil barré pour le masquer ici.</span>]}
-        </DropZone>
-      </Panel>
-
       <Panel title={`Écartés · ${state.excluded.length}`} accent="var(--bad)">
-        <p className="mb-3 text-[13px] text-muted">Produits dont tu ne parleras dans aucun onglet. ↺ pour les remettre dans la réserve, ou glisse-les dans une ligne.</p>
+        <p className="mb-3 text-[13px] text-muted">Produits dont tu ne parleras pas. ↺ pour les remettre dans la réserve, ou glisse-les dans une ligne.</p>
         <DropZone id="excluded" target={() => ({ kind: 'excluded' })} className="min-h-24 rounded-lg p-1.5 [&_img]:grayscale [&_img]:opacity-60">
           {state.excluded.length
             ? state.excluded.map((slug) => {
               const p = store.bySlug.get(slug);
-              return p ? <Tile key={slug} item={p} draggable actions={[{ icon: <Undo2 size={12} />, title: 'Remettre dans la réserve', tone: 'hud', run: () => move(slug, { kind: 'pool' }) }]} /> : null;
+              return p ? <Tile key={slug} item={p} draggable previous={previous.get(slug)} actions={[{ icon: <Undo2 size={12} />, title: 'Remettre dans la réserve', tone: 'hud', run: () => move(slug, { kind: 'pool' }) }]} /> : null;
             })
             : [<span key="empty" className="px-1 py-2 text-[13px] text-muted">Aucun. ✕ sur un produit pour l'écarter, ou glisse-le ici.</span>]}
         </DropZone>

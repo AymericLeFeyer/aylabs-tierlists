@@ -1,12 +1,13 @@
 // Tuile produit, et zone où l'on peut lâcher des tuiles.
 import { useState, type DragEvent, type ReactNode } from 'react';
+import { History } from 'lucide-react';
 import { cx } from 'vibe-design';
-import { useStore, type Target } from '../store';
+import { ink, useStore, type PreviousRank, type Target } from '../store';
 import type { TileItem } from '../types';
 
 export interface TileAction { icon: ReactNode; title: string; run: () => void; tone?: 'bad' | 'hud' }
 
-export function Tile({ item, draggable = false, actions = [] }: { item: TileItem; draggable?: boolean; actions?: TileAction[] }) {
+export function Tile({ item, draggable = false, actions = [], previous }: { item: TileItem; draggable?: boolean; actions?: TileAction[]; previous?: PreviousRank }) {
   const { state, drag, setDrag } = useStore();
   const [broken, setBroken] = useState(false);
   const dragging = draggable && drag.slug === item.slug;
@@ -34,8 +35,17 @@ export function Tile({ item, draggable = false, actions = [] }: { item: TileItem
           ? <img src={item.image} alt={item.title} loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)} className="pointer-events-none max-h-full max-w-full object-contain" />
           : <span className="px-1.5 text-center text-[11px] font-semibold leading-tight text-neutral-700">{item.title}</span>}
       </div>
-      {state.showYears && item.year && (
-        <span className="num pointer-events-none absolute left-1 top-1 rounded bg-bg/85 px-1 text-[10px] text-hud">{item.year}</span>
+      {((state.showYears && item.year) || previous) && (
+        <div className="pointer-events-none absolute left-1 top-1 flex items-center gap-0.5">
+          {state.showYears && item.year && <span className="num rounded bg-bg/85 px-1 text-[10px] leading-4 text-hud">{item.year}</span>}
+          {/* déjà classé l'an passé : l'icône seule par défaut, le classement une fois « Historique » activé */}
+          {previous && (state.showHistory
+            ? <span className="pointer-events-auto rounded px-1 font-display text-[10px] font-bold leading-4" style={{ background: previous.color, color: ink(previous.color) }}
+                title={`Tier list ${previous.period} : ${previous.label}`}>{previous.label}</span>
+            : <span className="pointer-events-auto grid h-4 w-4 place-items-center rounded bg-bg/85 text-hud" title="Déjà classé dans une tier list précédente">
+                <History size={10} strokeWidth={2.2} />
+              </span>)}
+        </div>
       )}
       {actions.length > 0 && (
         <div className="absolute right-1 top-1 hidden gap-0.5 group-hover:flex">

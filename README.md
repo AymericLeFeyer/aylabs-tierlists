@@ -24,13 +24,16 @@ En conteneur, le serveur n'a ni le dépôt aylabs voisin ni `.git` : il lit les 
 `aylabs-tierlists-data` (`/app/data/state.json`). `GITHUB_TOKEN` (facultatif) lève la limite de
 60 appels/heure de l'API GitHub.
 
-## Classement
+## Tier list
 
-- Deux onglets dans la barre latérale, **Domotique** et **Homelab** : chaque produit est rangé dans l'un ou l'autre.
+- Une seule tier list, **Domotique**, aux lignes fixes S, A, B, C, D.
 - Glisser-déposer entre les lignes, la réserve (groupée par année, filtrable par catégorie) et les écartés.
-- Clic sur un produit : sa fiche sur aylabs.fr. Œil barré : le masquer dans cet onglet seulement (pas concerné, il reste proposé dans l'autre) ; filtrer puis « Masquer les N » masque d'un coup. ✕ : l'écarter des deux onglets.
-- Clic sur le nom d'une ligne pour le renommer ; au survol de l'étiquette : couleur, monter, descendre, supprimer.
-- Le travail en cours est enregistré dans `state.json` (ignoré par Git).
+- Clic sur un produit : sa fiche sur aylabs.fr. ✕ : l'écarter (pas abordé dans la vidéo), ↺ pour le reprendre.
+  Pour écarter d'un coup (ex. tout le Homelab) : filtrer puis « Écarter les N ».
+- Icône historique à côté de l'année : produit déjà classé dans une tier list des années précédentes. Le classement
+  reste caché (pas de spoil) tant que la pastille **Historique** de l'en-tête n'est pas activée ; il s'affiche alors
+  à la place de l'icône, dans la couleur de sa ligne.
+- Le travail en cours est enregistré dans `state.json` (`DATA_DIR`), ignoré par Git.
 
 ## Historique
 

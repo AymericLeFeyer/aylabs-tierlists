@@ -1,22 +1,19 @@
-// Cadre Vibe Design : un onglet de classement par famille (Domotique, Homelab), puis l'historique.
-import { History, House, Server } from 'lucide-react';
+// Cadre Vibe Design : la tier list (Domotique) et l'historique des années précédentes.
+import { History, ListOrdered } from 'lucide-react';
 import { Navigate, Route, Routes } from 'react-router';
 import { AppShell, RefreshButton, SidebarSection, SourceRow, StatusRow, type NavItem } from 'vibe-design';
 import { HistoryPage } from './pages/HistoryPage';
 import { RankPage } from './pages/RankPage';
-import { boardSlug, useStore } from './store';
-
-const ICONS = [House, Server];
+import { useStore } from './store';
 
 export function App() {
   const { state, products, productsAt, productsError, reloadProducts } = useStore();
-  const count = (i: number) => state.boards[i]?.rows.reduce((s, r) => s + r.items.length, 0) ?? 0;
-  const placed = state.boards.reduce((s, _, i) => s + count(i), 0);
+  const placed = state.boards.reduce((s, b) => s + b.rows.reduce((t, r) => t + r.items.length, 0), 0);
   const left = products.length - placed - state.excluded.length;
 
   const nav: NavItem[] = [
-    ...state.boards.map((b, i) => ({ to: `/${boardSlug(b.name)}`, label: `${b.name} · ${count(i)}`, short: b.name, icon: ICONS[i] ?? Server, group: 'Classement' })),
-    { to: '/historique', label: 'Historique', icon: History, group: 'Archives' },
+    { to: '/', label: `Tier list · ${placed}`, short: 'Tier list', icon: ListOrdered, end: true },
+    { to: '/historique', label: 'Historique', icon: History },
   ];
 
   return (
@@ -34,9 +31,10 @@ export function App() {
       }
     >
       <Routes>
+        <Route path="/" element={<RankPage />} />
         <Route path="/historique" element={<HistoryPage />} />
-        <Route path="/:board" element={<RankPage />} />
-        <Route path="*" element={<Navigate to={`/${boardSlug(state.boards[0]?.name ?? 'domotique')}`} replace />} />
+        {/* anciennes adresses des onglets */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AppShell>
   );

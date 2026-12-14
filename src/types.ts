@@ -11,14 +11,16 @@ export interface Product {
 }
 
 export interface Row { id: string; label: string; color: string; items: string[] }
-/** `hidden` : produits non concernés par cet onglet, retirés de sa réserve (pas de l'autre onglet). */
-export interface Board { id: string; name: string; rows: Row[]; hidden: string[] }
+/** Une tier list (une seule aujourd'hui : Domotique). Gardée en liste pour le format des exports. */
+export interface Board { id: string; name: string; rows: Row[] }
 
 /** Le classement en cours, enregistré dans state.json. */
 export interface TierState {
   title: string;
   showNames: boolean;
   showYears: boolean;
+  /** montre le classement de la dernière tier list sur les produits déjà classés (caché par défaut : pas de spoil) */
+  showHistory: boolean;
   closedYears: string[];
   boards: Board[];
   excluded: string[];

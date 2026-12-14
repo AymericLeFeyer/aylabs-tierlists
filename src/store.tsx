@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Board, ExportItem, HistoryEntry, Product, Row, TierExport, TierState } from './types';
 
 export const UPLOAD_URL = 'https://github.com/AymericLeFeyer/aylabs-tierlists/upload/main/history';
-export const BOARD_NAMES = ['Domotique', 'Homelab'] as const;
+export const BOARD_NAME = 'Domotique';
 
 const DEFAULT_ROWS = [
   { label: 'S', color: '#ff7f7f' },
@@ -13,28 +13,35 @@ const DEFAULT_ROWS = [
   { label: 'C', color: '#bfff7f' },
   { label: 'D', color: '#7fbfff' },
 ];
-export const uid = () => Math.random().toString(36).slice(2, 9);
-export const freshRows = (): Row[] => DEFAULT_ROWS.map((r) => ({ ...r, id: uid(), items: [] }));
-const freshBoard = (name: string): Board => ({ id: uid(), name, rows: freshRows(), hidden: [] });
-export const boardSlug = (name: string) => name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const uid = () => Math.random().toString(36).slice(2, 9);
+const freshRows = (): Row[] => DEFAULT_ROWS.map((r) => ({ ...r, id: uid(), items: [] }));
+const freshBoard = (): Board => ({ id: uid(), name: BOARD_NAME, rows: freshRows() });
 
 const initialState = (): TierState => ({
   title: `Tier list ${new Date().getFullYear()}`,
   showNames: true,
   showYears: true,
+  showHistory: false,
   closedYears: [],
-  boards: BOARD_NAMES.map(freshBoard),
+  boards: [freshBoard()],
   excluded: [],
 });
 
-/** Ancienne forme (une seule liste de lignes, sans onglets) → onglets. */
-function migrate(saved: Partial<TierState> & { rows?: Row[] }): Partial<TierState> {
-  if (saved.rows && !saved.boards) {
-    const { rows, ...rest } = saved;
-    saved = { ...rest, boards: [{ id: uid(), name: BOARD_NAMES[0], rows, hidden: [] }, freshBoard(BOARD_NAMES[1])] };
-  }
-  saved.boards?.forEach((b) => { b.hidden ??= []; });
-  return saved;
+type SavedBoard = Board & { hidden?: string[] };
+type Saved = Partial<Omit<TierState, 'boards'>> & { rows?: Row[]; boards?: SavedBoard[] };
+
+/**
+ * Anciennes formes → une seule tier list Domotique :
+ * - une liste de lignes sans onglets (v1) ;
+ * - deux onglets Domotique / Homelab avec leurs masqués : on garde Domotique, les masqués deviennent des écartés,
+ *   les produits classés dans Homelab retournent dans la réserve.
+ */
+function migrate(saved: Saved): Partial<TierState> {
+  const { rows, boards, ...rest } = saved;
+  const first: SavedBoard | undefined = boards?.find((b) => b.name === BOARD_NAME) ?? boards?.[0];
+  const board: Board = first ? { id: first.id, name: BOARD_NAME, rows: first.rows } : rows ? { id: uid(), name: BOARD_NAME, rows } : freshBoard();
+  const excluded = [...new Set([...(rest.excluded ?? []), ...(first?.hidden ?? [])])];
+  return { ...rest, excluded, boards: [board] };
 }
 
 /** Texte noir ou blanc selon la luminosité du fond. */
@@ -51,11 +58,7 @@ const json = async <T,>(url: string): Promise<T> => {
 };
 
 /** Où lâcher un produit. */
-export type Target =
-  | { kind: 'row'; boardId: string; rowId: string; index: number }
-  | { kind: 'pool' }
-  | { kind: 'excluded' }
-  | { kind: 'hidden'; boardId: string };
+export type Target = { kind: 'row'; rowId: string; index: number } | { kind: 'pool' } | { kind: 'excluded' };
 
 interface Store {
   products: Product[];
@@ -87,7 +90,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [drag, setDragState] = useState<Store['drag']>({ slug: null, zone: null, index: 0 });
 
   useEffect(() => {
-    json<(Partial<TierState> & { rows?: Row[] }) | null>('/api/state').then((saved) => {
+    json<Saved | null>('/api/state').then((saved) => {
       if (saved) setState((s) => ({ ...s, ...migrate(saved) }));
       setReady(true);
     });
@@ -112,15 +115,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const move = useCallback((slug: string, target: Target) => update((s) => {
-    // un produit n'est qu'à un endroit : une ligne, la réserve, les écartés ou les masqués d'un onglet
-    for (const b of s.boards) {
-      for (const r of b.rows) r.items = r.items.filter((x) => x !== slug);
-      b.hidden = b.hidden.filter((x) => x !== slug);
-    }
+    // un produit n'est qu'à un endroit : une ligne, la réserve ou les écartés
+    for (const r of s.boards[0].rows) r.items = r.items.filter((x) => x !== slug);
     s.excluded = s.excluded.filter((x) => x !== slug);
     if (target.kind === 'excluded') s.excluded.push(slug);
-    if (target.kind === 'hidden') s.boards.find((b) => b.id === target.boardId)?.hidden.push(slug);
-    if (target.kind === 'row') s.boards.find((b) => b.id === target.boardId)?.rows.find((r) => r.id === target.rowId)?.items.splice(target.index, 0, slug);
+    if (target.kind === 'row') s.boards[0].rows.find((r) => r.id === target.rowId)?.items.splice(target.index, 0, slug);
   }), [update]);
 
   const products = useMemo(() => productsQ.data ?? [], [productsQ.data]);
@@ -175,4 +174,26 @@ export function useHistory() {
     if (res.pullError) throw new Error(`git pull : ${res.pullError}`);
   };
   return { items: q.data?.items ?? [], loading: q.isLoading, at: q.dataUpdatedAt || undefined, error: q.error ? (q.error as Error).message : null, pull };
+}
+
+export interface PreviousRank { label: string; color: string; period: string }
+
+/**
+ * Classement de chaque produit dans la dernière tier list des années précédentes (exports de l'année en cours ignorés :
+ * ils montreraient le classement qu'on est en train de faire).
+ */
+export function usePreviousRanks(): Map<string, PreviousRank> {
+  const { items } = useHistory();
+  return useMemo(() => {
+    const year = new Date().getFullYear();
+    const out = new Map<string, PreviousRank>();
+    // items est trié du plus récent au plus ancien : le premier classement trouvé est le dernier en date
+    for (const h of items) {
+      if (Number(h.period?.split('-')[1]) >= year) continue;
+      for (const b of h.boards) for (const r of b.rows) for (const it of r.items) {
+        if (it.slug && !out.has(it.slug)) out.set(it.slug, { label: r.label, color: r.color, period: h.period });
+      }
+    }
+    return out;
+  }, [items]);
 }
