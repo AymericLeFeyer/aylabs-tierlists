@@ -12,6 +12,18 @@ npm start          # construit dist/ puis sert l'app et l'API sur http://localho
 Développement : `node server.mjs` d'un côté (API), `npm run dev` de l'autre (Vite sur 5191, `/api` relayé).
 L'ancienne version sans framework reste servie sur `/v1/` (dossier `legacy/`), pour comparer.
 
+## Déploiement
+
+Stack Dockhand `aylabs-tierlists` (`docker-compose.yml`, port 3260), image publiée sur GHCR par
+`.github/workflows/release.yml` à chaque push sur `main`. Mise en prod : `~/.claude/bin/ship .`
+Exposée par Pangolin sur https://aylabs.tierlist.lefeyer.fr, réservée au VPN, sans authentification.
+
+En conteneur, le serveur n'a ni le dépôt aylabs voisin ni `.git` : il lit les fiches sur GitHub
+(`AymericLeFeyer/aylabs`, dépôt public) et l'historique sur ce dépôt-ci, avec un cache de 5 minutes
+(« Relire les fiches » et « git pull » le forcent). Le classement en cours est dans le volume
+`aylabs-tierlists-data` (`/app/data/state.json`). `GITHUB_TOKEN` (facultatif) lève la limite de
+60 appels/heure de l'API GitHub.
+
 ## Classement
 
 - Deux onglets dans la barre latérale, **Domotique** et **Homelab** : chaque produit est rangé dans l'un ou l'autre.

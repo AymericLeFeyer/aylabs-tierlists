@@ -157,7 +157,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     update,
     move,
     snapshot,
-    reloadProducts: () => qc.invalidateQueries({ queryKey: ['products'] }),
+    // ?fresh=1 : le serveur relit GitHub sans attendre la fin de son cache
+    reloadProducts: async () => qc.setQueryData(['products'], await json<Product[]>('/api/products?fresh=1')),
     drag,
     setDrag,
   };

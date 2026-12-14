@@ -1,0 +1,24 @@
+# Stack Dockhand « aylabs-tierlists ». Pas d'authentification : l'accès passe par Pangolin, réservé au VPN.
+# L'image est construite par la CI (.github/workflows/release.yml) et publiée sur GHCR.
+#
+# Variables (onglet Environment de la stack) :
+#   WEB_PORT      port publié sur l'hôte (défaut 3260)
+#   GITHUB_TOKEN  facultatif : jeton en lecture seule, pour lire l'historique si le dépôt redevient privé
+#                 ou dépasser 60 appels/heure à l'API GitHub
+
+services:
+  aylabs-tierlists:
+    image: ghcr.io/aymericlefeyer/aylabs-tierlists:${TAG:-latest}
+    container_name: aylabs-tierlists
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    volumes:
+      - aylabs-tierlists-data:/app/data
+    ports:
+      - '${WEB_PORT:-3260}:3000'
+
+volumes:
+  aylabs-tierlists-data:
+    name: aylabs-tierlists-data

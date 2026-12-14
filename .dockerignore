@@ -1,0 +1,8 @@
+node_modules
+dist
+state.json
+data
+.git
+.github
+*.md
+!history

@@ -1,17 +1,63 @@
-// Tier list locale des produits testés AyLabs — aucune dépendance, Node >= 18.
-// Lit les fiches à chaque requête (nouvelle fiche = visible au rechargement)
-// et enregistre le classement dans state.json à côté de ce fichier.
+// Tier lists des produits testés AyLabs : sert l'app (dist/) et son API. Aucune dépendance, Node >= 22.
+//
+// Deux modes, choisis tout seuls :
+// - sur le Mac : fiches lues dans ../aylabs (dossier voisin), historique dans history/ (git pull) ;
+// - en conteneur (pas de dossier voisin, pas de .git) : fiches et historique lus sur GitHub,
+//   avec un cache de quelques minutes. Le classement en cours va dans DATA_DIR/state.json (volume).
 import { createServer } from "node:http";
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join, dirname, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const CONTENT = process.env.AYLABS_PRODUCTS ?? join(ROOT, "..", "aylabs", "src", "content", "products");
-const STATE = join(ROOT, "state.json");
+const DATA_DIR = process.env.DATA_DIR ?? ROOT;
+const STATE = join(DATA_DIR, "state.json");
 const HISTORY = join(ROOT, "history");
 const PORT = Number(process.env.PORT ?? 5190);
+const AYLABS_REPO = process.env.AYLABS_REPO ?? "AymericLeFeyer/aylabs";
+const TIERLISTS_REPO = process.env.TIERLISTS_REPO ?? "AymericLeFeyer/aylabs-tierlists";
+const BRANCH = process.env.GITHUB_BRANCH ?? "main";
+const TOKEN = process.env.GITHUB_TOKEN || "";
+const CACHE_MS = 5 * 60_000;
+
+const exists = (p) => access(p).then(() => true, () => false);
+const LOCAL_CONTENT = await exists(CONTENT);
+const LOCAL_GIT = await exists(join(ROOT, ".git"));
+
+/** Appel GitHub : API (JSON) ou fichier brut. Le jeton, facultatif, ne sert qu'à lever la limite d'appels. */
+async function github(url, raw = false) {
+  const headers = { "User-Agent": "aylabs-tierlists", Accept: raw ? "application/vnd.github.raw" : "application/vnd.github+json" };
+  if (TOKEN) headers.Authorization = `Bearer ${TOKEN}`;
+  const res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
+  if (!res.ok) throw new Error(`GitHub ${res.status} sur ${url.replace(/^https:\/\/[^/]+/, "")}`);
+  return raw ? res.text() : res.json();
+}
+
+/** Les fichiers d'un dossier d'un dépôt : { nom: contenu }. Un fichier inchangé (même SHA) n'est pas relu. */
+const blobs = new Map();
+async function remoteDir(repo, dir, filter) {
+  const list = await github(`https://api.github.com/repos/${repo}/contents/${dir}?ref=${BRANCH}`);
+  const out = {};
+  await Promise.all(list.filter((f) => f.type === "file" && filter(f.name)).map(async (f) => {
+    // sans jeton, raw.githubusercontent.com (hors limite de 60 appels/heure de l'API) ; avec, l'API (dépôt privé possible)
+    const url = TOKEN ? `https://api.github.com/repos/${repo}/contents/${dir}/${f.name}?ref=${BRANCH}` : `https://raw.githubusercontent.com/${repo}/${BRANCH}/${dir}/${f.name}`;
+    if (!blobs.has(f.sha)) blobs.set(f.sha, await github(url, true));
+    out[f.name] = blobs.get(f.sha);
+  }));
+  return out;
+}
+
+/** Mémoïse une lecture distante ; en cas d'échec, garde la dernière valeur connue. */
+function cached(load) {
+  let value, at = 0, pending = null;
+  return async (force = false) => {
+    if (!force && value && Date.now() - at < CACHE_MS) return value;
+    pending ??= load().then((v) => { value = v; at = Date.now(); return v; }).finally(() => { pending = null; });
+    try { return await pending; } catch (e) { if (value) { console.warn(e.message); return value; } throw e; }
+  };
+}
 const SITE = "https://aylabs.fr";
 
 const MONTHS = { jan: 0, feb: 1, fev: 1, mar: 2, apr: 3, avr: 3, may: 4, mai: 4, jun: 5, jui: 5, jul: 6, aug: 7, aou: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
@@ -36,11 +82,19 @@ function parseDate(raw = "") {
   return { year, ts: Date.UTC(year, month, day) };
 }
 
-async function products() {
-  const files = (await readdir(CONTENT)).filter((f) => f.endsWith(".md"));
+const remoteProducts = cached(() => remoteDir(AYLABS_REPO, "src/content/products", (n) => n.endsWith(".md")));
+
+async function productFiles(force) {
+  if (!LOCAL_CONTENT) return remoteProducts(force);
+  const names = (await readdir(CONTENT)).filter((f) => f.endsWith(".md"));
+  return Object.fromEntries(await Promise.all(names.map(async (n) => [n, await readFile(join(CONTENT, n), "utf8")])));
+}
+
+async function products(force = false) {
+  const files = await productFiles(force);
   const list = await Promise.all(
-    files.map(async (file) => {
-      const fm = frontmatter(await readFile(join(CONTENT, file), "utf8"));
+    Object.entries(files).map(async ([file, text]) => {
+      const fm = frontmatter(text);
       const slug = file.replace(/\.md$/, "");
       const { year, ts } = parseDate(fm.pubDate);
       let image = fm.image || "";
@@ -52,19 +106,31 @@ async function products() {
 }
 
 // Classements exportés : history/MM-AAAA.json, déposés à la main sur GitHub.
+const HISTORY_FILE = /^\d{2}-\d{4}\.json$/;
+const remoteHistory = cached(() => remoteDir(TIERLISTS_REPO, "history", (n) => HISTORY_FILE.test(n)));
+
 function gitPull() {
+  if (!LOCAL_GIT) return Promise.resolve(null);
   return new Promise((resolve) =>
     execFile("git", ["pull", "--ff-only", "--quiet"], { cwd: ROOT, timeout: 15000 }, (err, _out, stderr) =>
       resolve(err ? String(stderr || err.message).trim() : null)),
   );
 }
 
-async function history() {
-  let files = [];
-  try { files = (await readdir(HISTORY)).filter((f) => /^\d{2}-\d{4}\.json$/.test(f)); } catch {}
+/** Sur le Mac : le dossier history/. En conteneur : GitHub, et à défaut la copie de l'image. */
+async function historyFiles(force) {
+  if (!LOCAL_GIT) {
+    try { return await remoteHistory(force); } catch (e) { console.warn(`historique GitHub : ${e.message} (copie de l'image utilisée)`); }
+  }
+  let names = [];
+  try { names = (await readdir(HISTORY)).filter((f) => HISTORY_FILE.test(f)); } catch {}
+  return Object.fromEntries(await Promise.all(names.map(async (n) => [n, await readFile(join(HISTORY, n), "utf8")])));
+}
+
+async function history(force = false) {
   const list = [];
-  for (const f of files) {
-    try { list.push({ file: f, ...JSON.parse(await readFile(join(HISTORY, f), "utf8")) }); } catch (e) { console.warn(`${f} illisible : ${e.message}`); }
+  for (const [f, text] of Object.entries(await historyFiles(force))) {
+    try { list.push({ file: f, ...JSON.parse(text) }); } catch (e) { console.warn(`${f} illisible : ${e.message}`); }
   }
   const key = (f) => { const [m, y] = f.split(/[-.]/); return Number(y) * 100 + Number(m); };
   return list.sort((a, b) => key(b.file) - key(a.file));
@@ -98,10 +164,12 @@ function send(res, status, body, type = "application/json; charset=utf-8") {
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://x");
-    if (url.pathname === "/api/products") return send(res, 200, JSON.stringify(await products()));
+    if (url.pathname === "/healthz") return send(res, 200, '{"ok":true}');
+    if (url.pathname === "/api/products") return send(res, 200, JSON.stringify(await products(url.searchParams.has("fresh"))));
     if (url.pathname === "/api/history") {
-      const pullError = url.searchParams.has("pull") ? await gitPull() : null;
-      return send(res, 200, JSON.stringify({ pullError, items: await history() }));
+      const pull = url.searchParams.has("pull");
+      const pullError = pull ? await gitPull() : null;
+      return send(res, 200, JSON.stringify({ pullError, items: await history(pull) }));
     }
     if (url.pathname === "/api/state" && req.method === "GET") {
       try { return send(res, 200, await readFile(STATE, "utf8")); } catch { return send(res, 200, "null"); }
@@ -110,6 +178,7 @@ createServer(async (req, res) => {
       let body = "";
       for await (const chunk of req) body += chunk;
       JSON.parse(body);
+      await mkdir(DATA_DIR, { recursive: true });
       await writeFile(STATE, body);
       return send(res, 204, "");
     }
@@ -124,7 +193,8 @@ createServer(async (req, res) => {
   } catch (e) {
     send(res, e.code === "ENOENT" ? 404 : 500, String(e.message), "text/plain");
   }
-}).listen(PORT, () => console.log(`Tier list : http://localhost:${PORT}  (fiches : ${CONTENT})`));
+}).listen(PORT, process.env.HOST ?? "0.0.0.0", () =>
+  console.log(`Tier list : http://localhost:${PORT}  (fiches : ${LOCAL_CONTENT ? CONTENT : `github.com/${AYLABS_REPO}`}, historique : ${LOCAL_GIT ? "history/ + git pull" : `github.com/${TIERLISTS_REPO}`})`));
 
 // Récupère les exports déposés sur GitHub depuis le dernier lancement.
 gitPull().then((err) => err && console.warn(`git pull : ${err}`));
