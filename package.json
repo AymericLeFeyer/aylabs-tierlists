@@ -1,0 +1,32 @@
+{
+  "name": "aylabs-tierlists",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Tier lists annuelles des produits testés AyLabs (outil local)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "vite build && node server.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.5.3",
+    "vibe-design": "https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.6.0/vibe-design-1.6.0.tgz",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.4",
+    "sonner": "^2.0.8"
+  }
+}

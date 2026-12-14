@@ -1,15 +1,20 @@
 # aylabs-tierlists
 
 Tier lists annuelles des produits testés sur AyLabs (vidéo « tier list » de fin d'année).
-Outil local, sans dépendance : il lit les fiches de `../aylabs/src/content/products`.
+Outil local au design [Vibe Design](https://github.com/AymericLeFeyer/vibe-design) (React 19, Tailwind 4),
+servi par `server.mjs` (Node sans dépendance) qui lit les fiches de `../aylabs/src/content/products`.
 
 ```bash
-node server.mjs   # http://localhost:5190
+npm install
+npm start          # construit dist/ puis sert l'app et l'API sur http://localhost:5190
 ```
+
+Développement : `node server.mjs` d'un côté (API), `npm run dev` de l'autre (Vite sur 5191, `/api` relayé).
+L'ancienne version sans framework reste servie sur `/v1/` (dossier `legacy/`), pour comparer.
 
 ## Classement
 
-- Deux onglets, **Domotique** et **Homelab** : chaque produit est rangé dans l'un ou l'autre.
+- Deux onglets dans la barre latérale, **Domotique** et **Homelab** : chaque produit est rangé dans l'un ou l'autre.
 - Glisser-déposer entre les lignes, la réserve (groupée par année, filtrable par catégorie) et les écartés.
 - Clic sur un produit : sa fiche sur aylabs.fr. ✕ : l'écarter (pas abordé dans la vidéo), ↺ pour le reprendre.
 - Clic sur le nom d'une ligne pour le renommer ; au survol de l'étiquette : couleur, monter, descendre, supprimer.
@@ -25,5 +30,6 @@ Chaque export est autonome (titre, image, lien de chaque produit recopiés) : il
 une fiche change ou disparaît. L'onglet Historique affiche chaque année et un tableau d'évolution des
 produits classés au moins deux fois.
 
-`history/12-2025.json` a été reconstitué depuis la capture de la vidéo 2025 ; les produits sans fiche
-sur le site n'y ont ni image ni lien.
+`history/12-2025.json` a été reconstitué depuis la capture et la fiche de la vidéo 2025. Onze produits
+n'avaient pas de fiche sur le site : leurs fiches ont été préparées pour le Content Studio, et l'export
+pointe déjà vers les slugs que le Studio leur donnera (déduits du titre).

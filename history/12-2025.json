@@ -3,7 +3,7 @@
   "title": "Tier list 2025",
   "period": "12-2025",
   "exportedAt": "2025-12-31T00:00:00.000Z",
-  "note": "Reconstituée à partir de la capture de la vidéo 2025. Les produits sans fiche sur aylabs.fr n'ont ni image ni lien.",
+  "note": "Reconstituée à partir de la capture et de la fiche de la vidéo 2025 (IiI2v8FUvLQ). Onze produits n'avaient pas de fiche : elles ont été préparées pour le Content Studio le 14/12/2026.",
   "boards": [
     {
       "name": "Domotique",
@@ -29,11 +29,11 @@
               "category": "Domotique"
             },
             {
-              "slug": null,
-              "title": "Reolink Doorbell",
-              "image": null,
-              "url": null,
-              "year": null,
+              "slug": "reolink-r340b",
+              "title": "Reolink R340B",
+              "image": "https://home-cdn.reolink.us/wp-content/uploads/2024/10/100127511728523671.949.jpg.webp",
+              "url": "https://aylabs.fr/produit/reolink-r340b",
+              "year": 2025,
               "category": "Domotique"
             },
             {
@@ -61,11 +61,11 @@
               "category": "Domotique"
             },
             {
-              "slug": null,
-              "title": "Frient détecteur de fumée",
-              "image": null,
-              "url": null,
-              "year": null,
+              "slug": "detecteur-de-fumee-frient-smszb-120",
+              "title": "Détecteur de fumée Frient SMSZB-120",
+              "image": "https://cdn1.domadoo.fr/16042-large_default/frient-detecteur-de-fumee-intelligent-zigbee-30-smszb-120.jpg",
+              "url": "https://aylabs.fr/produit/detecteur-de-fumee-frient-smszb-120",
+              "year": 2025,
               "category": "Domotique"
             },
             {
@@ -91,35 +91,35 @@
           "color": "#d23737",
           "items": [
             {
-              "slug": null,
-              "title": "Hue Bulb",
-              "image": null,
-              "url": null,
-              "year": null,
+              "slug": "ampoule-philips-hue-white-color-e27",
+              "title": "Ampoule Philips Hue White & Color E27",
+              "image": "https://m.media-amazon.com/images/I/61nY8D3ZoSL._AC_SL1500_.jpg",
+              "url": "https://aylabs.fr/produit/ampoule-philips-hue-white-color-e27",
+              "year": 2025,
               "category": "Domotique"
             },
             {
-              "slug": null,
-              "title": "Hue Strip",
-              "image": null,
-              "url": null,
-              "year": null,
+              "slug": "ruban-led-philips-hue-lightstrip-plus",
+              "title": "Ruban LED Philips Hue Lightstrip Plus",
+              "image": "https://m.media-amazon.com/images/I/71qYyT9XZmL._AC_SL1500_.jpg",
+              "url": "https://aylabs.fr/produit/ruban-led-philips-hue-lightstrip-plus",
+              "year": 2025,
               "category": "Domotique"
             },
             {
-              "slug": null,
-              "title": "Aqara Cube MFKZQ01LM",
-              "image": null,
-              "url": null,
-              "year": null,
+              "slug": "aqara-cube",
+              "title": "Aqara Cube",
+              "image": "https://cdn1.domadoo.fr/23732-large_default/aqara-controleur-intelligent-zigbee-30-aqara-cube-t1-pro-ctp-r01.jpg",
+              "url": "https://aylabs.fr/produit/aqara-cube",
+              "year": 2025,
               "category": "Domotique"
             },
             {
-              "slug": null,
-              "title": "Heiman CO HS1CA-E",
-              "image": null,
-              "url": null,
-              "year": null,
+              "slug": "detecteur-de-monoxyde-de-carbone-heiman-hs1ca-e",
+              "title": "Détecteur de monoxyde de carbone HEIMAN HS1CA-E",
+              "image": "https://cdn1.domadoo.fr/19133-large_default/heiman-capteur-co-monoxyde-de-carbone-zigbee-30.jpg",
+              "url": "https://aylabs.fr/produit/detecteur-de-monoxyde-de-carbone-heiman-hs1ca-e",
+              "year": 2025,
               "category": "Domotique"
             },
             {
@@ -147,11 +147,11 @@
               "category": "Domotique"
             },
             {
-              "slug": null,
-              "title": "Hue Dimmer Switch",
-              "image": null,
-              "url": null,
-              "year": null,
+              "slug": "telecommande-philips-hue-dimmer-switch",
+              "title": "Télécommande Philips Hue Dimmer Switch",
+              "image": "https://m.media-amazon.com/images/I/51WsUn2ZbfL._AC_SL1500_.jpg",
+              "url": "https://aylabs.fr/produit/telecommande-philips-hue-dimmer-switch",
+              "year": 2025,
               "category": "Domotique"
             },
             {
@@ -163,11 +163,11 @@
               "category": "Domotique"
             },
             {
-              "slug": null,
-              "title": "Aqara bouton WXKG01LM",
-              "image": null,
-              "url": null,
-              "year": null,
+              "slug": "bouton-sans-fil-aqara",
+              "title": "Bouton sans fil Aqara",
+              "image": "https://m.media-amazon.com/images/I/61acp1MCsiL._AC_SL1500_.jpg",
+              "url": "https://aylabs.fr/produit/bouton-sans-fil-aqara",
+              "year": 2025,
               "category": "Domotique"
             },
             {
@@ -243,7 +243,7 @@
             {
               "slug": "snzb-02d",
               "title": "Capteur de température SNZB-02D",
-              "image": "https://cdn1.domadoo.fr/25146-large_default/sonoff-capteur-de-temperature-et-d-humidite-zigbee-30-avec-ecran.jpg",
+              "image": "https://cdn1.domadoo.fr/40259-large_default/sonoff-capteur-de-temperature-et-d-humidite-zigbee-30-avec-ecran-snzb-02d-compatible-zigbee2mqtt.jpg",
               "url": "https://aylabs.fr/produit/snzb-02d",
               "year": 2025,
               "category": "Domotique"
@@ -295,27 +295,27 @@
               "category": "Domotique"
             },
             {
-              "slug": null,
-              "title": "Aqara détecteur de mouvement RTCGQ01LM",
-              "image": null,
-              "url": null,
-              "year": null,
+              "slug": "detecteur-de-mouvement-aqara",
+              "title": "Détecteur de mouvement Aqara",
+              "image": "https://cdn1.domadoo.fr/20871-large_default/aqara-detecteur-de-mouvement-et-luminosite-zigbee-30-p1-rtcgq14lm.jpg",
+              "url": "https://aylabs.fr/produit/detecteur-de-mouvement-aqara",
+              "year": 2025,
               "category": "Domotique"
             },
             {
-              "slug": null,
-              "title": "Aqara détecteur d'ouverture MCCGQ01LM",
-              "image": null,
-              "url": null,
-              "year": null,
+              "slug": "detecteur-d-ouverture-xiaomi-mccgq01lm",
+              "title": "Détecteur d'ouverture Xiaomi MCCGQ01LM",
+              "image": "https://cdn1.domadoo.fr/26354-large_default/aqara-detecteur-d-ouverture-portefenetre-zigbee-30-door-and-window-sensor-t1-mccgq12lm.jpg",
+              "url": "https://aylabs.fr/produit/detecteur-d-ouverture-xiaomi-mccgq01lm",
+              "year": 2025,
               "category": "Domotique"
             },
             {
-              "slug": null,
-              "title": "Aqara détecteur d'ouverture MCCGQ11LM",
-              "image": null,
-              "url": null,
-              "year": null,
+              "slug": "detecteur-d-ouverture-aqara",
+              "title": "Détecteur d'ouverture Aqara",
+              "image": "https://cdn1.domadoo.fr/26354-large_default/aqara-detecteur-d-ouverture-portefenetre-zigbee-30-door-and-window-sensor-t1-mccgq12lm.jpg",
+              "url": "https://aylabs.fr/produit/detecteur-d-ouverture-aqara",
+              "year": 2025,
               "category": "Domotique"
             },
             {
@@ -333,11 +333,11 @@
           "color": "#3f9a22",
           "items": [
             {
-              "slug": null,
-              "title": "Aqara capteur de vibration",
-              "image": null,
-              "url": null,
-              "year": null,
+              "slug": "capteur-de-vibration-aqara",
+              "title": "Capteur de vibration Aqara",
+              "image": "https://cdn1.domadoo.fr/35966-large_default/aqara-capteur-de-vibration-zigbee-30-aqara-vibration-sensor-t1-djt12lm.jpg",
+              "url": "https://aylabs.fr/produit/capteur-de-vibration-aqara",
+              "year": 2025,
               "category": "Domotique"
             }
           ]

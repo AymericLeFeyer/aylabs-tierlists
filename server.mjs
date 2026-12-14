@@ -3,7 +3,7 @@
 // et enregistre le classement dans state.json à côté de ce fichier.
 import { createServer } from "node:http";
 import { readFile, readdir, writeFile } from "node:fs/promises";
-import { join, dirname, extname } from "node:path";
+import { join, dirname, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
 
@@ -70,7 +70,25 @@ async function history() {
   return list.sort((a, b) => key(b.file) - key(a.file));
 }
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" };
+const DIST = join(ROOT, "dist");
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".png": "image/png", ".json": "application/json" };
+
+/** Sert un fichier sous `dir` (jamais au-dessus). `soft` : renvoie false au lieu d'un 404. */
+async function sendFile(res, dir, rel, soft = false) {
+  const path = normalize(join(dir, rel));
+  if (!path.startsWith(dir + "/")) return soft ? false : send(res, 404, "not found", "text/plain");
+  try {
+    const body = await readFile(path);
+    const cache = rel.startsWith("assets/") ? "public, max-age=31536000, immutable" : "no-store";
+    res.writeHead(200, { "Content-Type": TYPES[extname(path)] ?? "application/octet-stream", "Cache-Control": cache });
+    res.end(body);
+    return true;
+  } catch {
+    if (soft) return false;
+    send(res, 404, "not found", "text/plain");
+    return true;
+  }
+}
 
 function send(res, status, body, type = "application/json; charset=utf-8") {
   res.writeHead(status, { "Content-Type": type, "Cache-Control": "no-store" });
@@ -95,9 +113,14 @@ createServer(async (req, res) => {
       await writeFile(STATE, body);
       return send(res, 204, "");
     }
-    const file = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
-    if (!/^[\w.-]+$/.test(file)) return send(res, 404, "not found", "text/plain");
-    send(res, 200, await readFile(join(ROOT, "public", file)), TYPES[extname(file)] ?? "application/octet-stream");
+    // v1 (HTML + JS sans framework), gardée pour comparer : /v1/
+    if (url.pathname === "/v1" || url.pathname.startsWith("/v1/")) {
+      const rel = url.pathname.replace(/^\/v1\/?/, "") || "index.html";
+      return sendFile(res, join(ROOT, "legacy"), rel);
+    }
+    // app Vibe Design construite par `npm run build` ; les routes de l'app retombent sur index.html
+    const rel = decodeURIComponent(url.pathname).slice(1) || "index.html";
+    if (!(await sendFile(res, DIST, rel, true))) await sendFile(res, DIST, "index.html");
   } catch (e) {
     send(res, e.code === "ENOENT" ? 404 : 500, String(e.message), "text/plain");
   }
