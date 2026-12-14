@@ -1,0 +1,733 @@
+{
+  "version": 1,
+  "title": "Tier list 2026",
+  "period": "12-2026",
+  "exportedAt": "2026-12-14T13:27:58.044Z",
+  "boards": [
+    {
+      "name": "Domotique",
+      "rows": [
+        {
+          "label": "S",
+          "color": "#ff7f7f",
+          "items": [
+            {
+              "slug": "slzb-mr1u",
+              "title": "SLZB-MR1U",
+              "image": "https://cdn2.domadoo.fr/38048-large_default/smlight-adaptateur-usb-ethernet-poe-zigbee-et-thread-cc2652p-efr32mg21-slzb-mr1u.jpg",
+              "url": "https://aylabs.fr/produit/slzb-mr1u",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "shelly-wall-display-xl",
+              "title": "Shelly Wall Display XL",
+              "image": "https://www.domadoo.fr/38756-large_default/shelly-ecran-tactile-mural-101-shelly-wall-display-xl-silver.jpg",
+              "url": "https://aylabs.fr/produit/shelly-wall-display-xl",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "nuki-smart-lock-ultra",
+              "title": "Nuki Smart Lock ULTRA",
+              "image": "https://www.domadoo.fr/33667-large_default/nuki-smart-lock-ultra-serrure-intelligente-matter-alexa-google-home-homekit-smartthings-homey.jpg",
+              "url": "https://aylabs.fr/produit/nuki-smart-lock-ultra",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "detecteur-de-fuite-d-eau-x-sense",
+              "title": "Détecteur de fuite d'eau X-SENSE",
+              "image": "https://fr.x-sense.com/cdn/shop/files/sws0a-1pack.webp?v=1779250671",
+              "url": "https://aylabs.fr/produit/detecteur-de-fuite-d-eau-x-sense",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "reolink-e1-zoom",
+              "title": "Reolink E1 Zoom",
+              "image": "https://home-cdn.reolink.us/wp-content/assets/2019/10/e1-zoom-400.png",
+              "url": "https://aylabs.fr/produit/reolink-e1-zoom",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "pack-detecteurs-de-fumee-x-sense",
+              "title": "Détecteurs de fumée X-SENSE",
+              "image": "https://m.media-amazon.com/images/I/71aEYxz85TL._AC_SL1500_.jpg",
+              "url": "https://aylabs.fr/produit/pack-detecteurs-de-fumee-x-sense",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "loratap-sc500zb",
+              "title": "LoraTap SC500ZB",
+              "image": "https://m.media-amazon.com/images/I/61mGeyaFeEL._SL1500_.jpg",
+              "url": "https://aylabs.fr/produit/loratap-sc500zb",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "snzb-02d",
+              "title": "Capteur de température SNZB-02D",
+              "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51nWfZEze6L._SL1500_.jpg",
+              "url": "https://aylabs.fr/produit/snzb-02d",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "nuki-fob",
+              "title": "Nuki Fob",
+              "image": "https://www.domadoo.fr/10890-large_default/nuki-fob-telecommande-porte-cle-bluetooth-pour-smart-lock-nuki.jpg",
+              "url": "https://aylabs.fr/produit/nuki-fob",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "reolink-r340w",
+              "title": "Reolink R340W",
+              "image": "https://home-cdn.reolink.us/wp-content/uploads/2025/09/170919281758100768.007.jpg.webp",
+              "url": "https://aylabs.fr/produit/reolink-r340w",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "snzb-04p",
+              "title": "Détecteur d’ouverture SNZB-04P",
+              "image": "https://cdn1.domadoo.fr/30332-large_default/sonoff-capteur-de-porte-ou-fenetre-zigbee-30-snzb-04p.jpg",
+              "url": "https://aylabs.fr/produit/snzb-04p",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": "lixee-z-linky",
+              "title": "Lixee ZLinky V2",
+              "image": "https://cdn2.domadoo.fr/30796-large_default/lixee-module-tic-vers-zigbee-30-pour-compteur-linky-v2-v4000-0014.jpg",
+              "url": "https://aylabs.fr/produit/lixee-z-linky",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": "roller-shade-driver-e1",
+              "title": "Roller Shade Driver E1",
+              "image": "https://cdn1.domadoo.fr/19199-large_default/aqara-motorisation-intelligente-pour-store-enrouleur-a-chainette-zigbee-30-znjlbl01lm.jpg",
+              "url": "https://aylabs.fr/produit/roller-shade-driver-e1",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": "grillplats-ikea",
+              "title": "GRILLPLATS Ikea",
+              "image": "https://www.ikea.com/fr/fr/images/products/grillplats-fiche-connecte__1486058_pe1002288_s5.jpg?f=u",
+              "url": "https://aylabs.fr/produit/grillplats-ikea",
+              "year": 2026,
+              "category": "Domotique"
+            }
+          ]
+        },
+        {
+          "label": "A",
+          "color": "#ffbf7f",
+          "items": [
+            {
+              "slug": "nodon-fil-pilote",
+              "title": "NodOn Module Chauffage Fil Pilote",
+              "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/712zlObWflL._AC_SL1500_.jpg",
+              "url": "https://aylabs.fr/produit/nodon-fil-pilote",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": "hue-essential-gu10",
+              "title": "Hue Essential GU10",
+              "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nNCsWFscL._AC_SL1500_.jpg",
+              "url": "https://aylabs.fr/produit/hue-essential-gu10",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "sonoff-orb-zbrbs",
+              "title": "Interrupteur volets roulants Orb-ZBRBS",
+              "image": "https://cdn2.domadoo.fr/38436-large_default/sonoff-module-volet-roulant-zigbee-interrupteur-orb-zbrbs.jpg",
+              "url": "https://aylabs.fr/produit/sonoff-orb-zbrbs",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "aqara-wsdcgq11lm",
+              "title": "Aqara capteur de température et d’humidité",
+              "image": "https://cdn2.domadoo.fr/11447-large_default/aqara-capteur-de-temperature-et-d-humidite-zigbee-wsdcgq11lm.jpg",
+              "url": "https://aylabs.fr/produit/aqara-wsdcgq11lm",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "smlight-smhub-nano-mr",
+              "title": "SMLIGHT SMHUB Nano MR",
+              "image": "https://cdn2.domadoo.fr/47975-large_default/smlight-nano-mr6-hub-linux-zigbee2mqtt-node-red-matterbridge.jpg",
+              "url": "https://aylabs.fr/produit/smlight-smhub-nano-mr",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "sonoff-airguard-th",
+              "title": "Sonoff AirGuard TH",
+              "image": "https://cdn2.domadoo.fr/40885-large_default/sonoff-capteur-temperature-et-humidite-zigbee-avec-ecran-airguard-snzb-02dr2.jpg",
+              "url": "https://aylabs.fr/produit/sonoff-airguard-th",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "thermo-hygrometre-connecte-x-sense",
+              "title": "Thermo-hygromètre connecté X-SENSE",
+              "image": "https://fr.x-sense.com/cdn/shop/files/sth51-spu-cover.webp?v=1779449020",
+              "url": "https://aylabs.fr/produit/thermo-hygrometre-connecte-x-sense",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "reolink-solar-floodlight-cam",
+              "title": "Reolink Solar Floodlight Cam",
+              "image": "https://home-cdn.reolink.us/shop/public/media/1775708634418-A0sY.jpg",
+              "url": "https://aylabs.fr/produit/reolink-solar-floodlight-cam",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "sonoff-cam-glassview",
+              "title": "Sonoff CAM GlassView",
+              "image": "https://sonoff.tech/cdn/shop/files/CAM-S3W_3fa350c0-6301-4086-a3b3-bb48d86c05a8.avif?v=1787222612&width=800",
+              "url": "https://aylabs.fr/produit/sonoff-cam-glassview",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "owon-pc321z",
+              "title": "Owon PC-321-Z",
+              "image": "https://cdn1.domadoo.fr/23291-large_default/owon-compteur-de-consommation-electrique-zigbee-ha-monophasetri.jpg",
+              "url": "https://aylabs.fr/produit/owon-pc321z",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "zb-mini-l2",
+              "title": "ZB Mini L2",
+              "image": "https://cdn1.domadoo.fr/28055-large_default/sonoff-2x-commutateurs-intelligents-sans-neutre.jpg",
+              "url": "https://aylabs.fr/produit/zb-mini-l2",
+              "year": 2024,
+              "category": "Domotique"
+            }
+          ]
+        },
+        {
+          "label": "B",
+          "color": "#ffdf7f",
+          "items": [
+            {
+              "slug": "shelly-power-strip-4",
+              "title": "Shelly Multiprise Power Strip Gen 4",
+              "image": "https://cdn1.domadoo.fr/38410-large_default/shelly-multiprise-matter-zigbee-wifi-power-strip-gen4-blanc.jpg",
+              "url": "https://aylabs.fr/produit/shelly-power-strip-4",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "snzb-09p",
+              "title": "Sonoff SenseGuard Indoor Siren",
+              "image": "https://www.domadoo.fr/48731-large_default/sonoff-snzb-09p-sirene-interieure-zigbee-105-db-10-tonalites-senseguard.jpg",
+              "url": "https://aylabs.fr/produit/snzb-09p",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "detecteur-de-chaleur",
+              "title": "Détecteur de chaleur X-SENSE",
+              "image": "https://fr.x-sense.com/cdn/shop/files/xh02-m-1pack.webp?v=1779250511",
+              "url": "https://aylabs.fr/produit/detecteur-de-chaleur",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "ikea-inspelning",
+              "title": "IKEA INSPELNING",
+              "image": "https://www.ikea.com/fr/fr/images/products/inspelning-fiche-connecte-compteur-denergie__1244742_pe921269_s5.jpg",
+              "url": "https://aylabs.fr/produit/ikea-inspelning",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "sonoff-orb-socket-wifi",
+              "title": "Sonoff ORB Socket Matter Wi-Fi",
+              "image": "https://cdn2.domadoo.fr/41293-large_default/sonoff-prise-encastree-matter-over-wifi-serie-fusion-orb-socket.jpg",
+              "url": "https://aylabs.fr/produit/sonoff-orb-socket-wifi",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "nodon-sem-4-1-00",
+              "title": "NodOn SEM-4-1-00",
+              "image": "https://cdn2.domadoo.fr/33675-large_default/nodon-compteur-denergie-zigbee-sem-4-1-00.jpg",
+              "url": "https://aylabs.fr/produit/nodon-sem-4-1-00",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "frient-keyboard",
+              "title": "Frient Clavier d'alarme",
+              "image": "https://cdn1.domadoo.fr/16853-large_default/frient-clavier-a-codes-intelligent-zigbee-30-lecteur-rfid-keyzb-110.jpg",
+              "url": "https://aylabs.fr/produit/frient-keyboard",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "snzb-06p",
+              "title": "Détecteur de présence SNZB-06P",
+              "image": "https://cdn2.domadoo.fr/27435-large_default/sonoff-capteur-de-presence-humaine-zigbee-30-technologie-radar.jpg",
+              "url": "https://aylabs.fr/produit/snzb-06p",
+              "year": 2025,
+              "category": "Domotique"
+            }
+          ]
+        },
+        {
+          "label": "C",
+          "color": "#bfff7f",
+          "items": [
+            {
+              "slug": "ikea-badring",
+              "title": "IKEA BADRING",
+              "image": "https://www.ikea.com/sg/en/images/products/badring-water-leakage-sensor-smart__1209600_pe909550_s5.jpg",
+              "url": "https://aylabs.fr/produit/ikea-badring",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": "nous-a1z",
+              "title": "Prise NOUS A1Z",
+              "image": "https://cdn1.domadoo.fr/21121-large_default/nous-prise-intelligente-zigbee-30-mesure-de-consommation.jpg",
+              "url": "https://aylabs.fr/produit/nous-a1z",
+              "year": 2024,
+              "category": "Domotique"
+            }
+          ]
+        },
+        {
+          "label": "D",
+          "color": "#7fbfff",
+          "items": [
+            {
+              "slug": "detecteur-connecte-et-interconnecte-de-fumee-et-de-monoxyde-de-carbone",
+              "title": "Détecteur connecté et interconnecté de fumée et de monoxyde de carbone X-SENSE",
+              "image": "https://fr.x-sense.com/cdn/shop/files/sc07-mr-1pack.webp?v=1779242642",
+              "url": "https://aylabs.fr/produit/detecteur-connecte-et-interconnecte-de-fumee-et-de-monoxyde-de-carbone",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "ulanzi-tc001-awtrix-3",
+              "title": "Ulanzi TC001 (Awtrix 3)",
+              "image": "https://m.media-amazon.com/images/I/51wNiychaWL._AC_SL1500_.jpg",
+              "url": "https://aylabs.fr/produit/ulanzi-tc001-awtrix-3",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "sanyipace-su02b",
+              "title": "Sanyipace SU02B",
+              "image": "https://sanyipacetoilet.com/cdn/shop/files/20260930-140027.webp?v=1790750095&width=1780",
+              "url": "https://aylabs.fr/produit/sanyipace-su02b",
+              "year": 2026,
+              "category": "Domotique"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "slug": "ugreen-magflow-pro-10000-mah",
+      "title": "Batterie portable magnétique UGREEN Magflow Pro 10000 mAh",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61yCYJMxnYL._AC_SL1500_.jpg",
+      "url": "https://aylabs.fr/produit/ugreen-magflow-pro-10000-mah",
+      "year": 2026,
+      "category": "Périphériques"
+    },
+    {
+      "slug": "raspberry-pi-5",
+      "title": "Raspberry Pi 5",
+      "image": "https://cdn2.domadoo.fr/45468-large_default/raspberry-pi-5-8-go-de-ram.jpg",
+      "url": "https://aylabs.fr/produit/raspberry-pi-5",
+      "year": 2026,
+      "category": "Homelab"
+    },
+    {
+      "slug": "level8-adventure-carry-on-20",
+      "title": "Level8 Adventure Carry-On 20\"",
+      "image": "https://www.level8cases.com/cdn/shop/files/1576-02_1.jpg?v=1760326511",
+      "url": "https://aylabs.fr/produit/level8-adventure-carry-on-20",
+      "year": 2026,
+      "category": "Voyage"
+    },
+    {
+      "slug": "eilik",
+      "title": "Eilik",
+      "image": "https://m.media-amazon.com/images/I/61X8hmNH97L.jpg",
+      "url": "https://aylabs.fr/produit/eilik",
+      "year": 2026,
+      "category": "Périphériques"
+    },
+    {
+      "slug": "nous-b2z",
+      "title": "Nous B2Z",
+      "image": "https://www.domadoo.fr/30016-large_default/nous-module-zigbee-on-off-mesure-de-consommation-10a-dc-16a-ac.jpg",
+      "url": "https://aylabs.fr/produit/nous-b2z",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "keychron-k10",
+      "title": "Keychron K10 V2",
+      "image": "https://m.media-amazon.com/images/I/71aQghYjysL._AC_SL1500_.jpg",
+      "url": "https://aylabs.fr/produit/keychron-k10",
+      "year": 2026,
+      "category": "Périphériques"
+    },
+    {
+      "slug": "aqara-fp400",
+      "title": "Aqara FP400",
+      "image": "https://cdn2.domadoo.fr/49813-large_default/aqara-fp400-capteur-presence-zigbee-et-matter-thread-60-ghz-ps-s05d.jpg",
+      "url": "https://aylabs.fr/produit/aqara-fp400",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "nodon-irb-4-1-00",
+      "title": "NodOn IRB-4-1-00",
+      "image": "https://cdn2.domadoo.fr/35399-large_default/nodon-controleur-infrarouge-ac-zigbee-splits-et-pompes-a-chaleur.jpg",
+      "url": "https://aylabs.fr/produit/nodon-irb-4-1-00",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "aqara-w600",
+      "title": "Aqara W600",
+      "image": "https://cdn2.domadoo.fr/40079-large_default/aqara-tete-thermostatique-zigbee-thread-radiator-thermostat-w600.jpg",
+      "url": "https://aylabs.fr/produit/aqara-w600",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "snzb-02",
+      "title": "Capteur de température SNZB-02",
+      "image": "https://cdn2.domadoo.fr/15349-large_default/sonoff-capteur-de-temperature-et-d-humidite-zigbee-30-snzb-02.jpg",
+      "url": "https://aylabs.fr/produit/snzb-02",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "heatzy-cool",
+      "title": "Heatzy Cool",
+      "image": "https://heatzy.com/cdn/shop/files/heatzy-cool-carton.jpg?v=1767069543",
+      "url": "https://aylabs.fr/produit/heatzy-cool",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "moes-gu10",
+      "title": "MOES GU10",
+      "image": "https://www.domadoo.fr/28433-large_default/moes-ampoule-connectee-rgbww-zigbee-gu10-synchro-musique.jpg",
+      "url": "https://aylabs.fr/produit/moes-gu10",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "hue-gu10",
+      "title": "Hue GU10",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61Yp9bKH-jL._AC_SL1500_.jpg",
+      "url": "https://aylabs.fr/produit/hue-gu10",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "linknlink-isg-display-max",
+      "title": "Linknlink ISG Display Max",
+      "image": "https://www.domadoo.fr/32954-large_default/linknlink-tablette-home-assistant-zigbee-et-matter-isg-display-max.jpg",
+      "url": "https://aylabs.fr/produit/linknlink-isg-display-max",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "hava-u01",
+      "title": "Robot Lave-Vitres Hava U01",
+      "image": "https://eu.havalab.com/cdn/shop/files/HAVA_U01_Window_Cleaner.jpg?crop=center&height=1024&v=1767233745&width=1024",
+      "url": "https://aylabs.fr/produit/hava-u01",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "shelly-cury",
+      "title": "Shelly Cury",
+      "image": "https://www.domadoo.fr/43071-large_default/shelly-cury-by-shelly-diffuseur-intelligent-protecteur.jpg",
+      "url": "https://aylabs.fr/produit/shelly-cury",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "reolink-argus-magicam",
+      "title": "Reolink Argus Magicam",
+      "image": "https://home-cdn.reolink.us/wp-content/uploads/2026/04/210323047ca57ac4e7ce3ae0.png.webp",
+      "url": "https://aylabs.fr/produit/reolink-argus-magicam",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "meross-ma151h",
+      "title": "Meross Détecteur de fumée MA151H",
+      "image": "https://cdn1.domadoo.fr/39367-large_default/meross-3x-detecteurs-de-fumee-hub-matter-msh450.jpg",
+      "url": "https://aylabs.fr/produit/meross-ma151h",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "nuki-keypad-2",
+      "title": "Nuki Keypad 2 NFC",
+      "image": "https://cdn1.domadoo.fr/42965-large_default/nuki-keypad-2-nfc-clavier-a-codes-nfc-et-fingerprint-bluetooth-pour-nuki-smart-lock.jpg",
+      "url": "https://aylabs.fr/produit/nuki-keypad-2",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "sonoff-trvzb",
+      "title": "Sonoff Valve thermostatique de radiateur Zigbee TRVZB",
+      "image": "https://sonoff.tech/cdn/shop/files/TRV.png?v=1751008560&width=800",
+      "url": "https://aylabs.fr/produit/sonoff-trvzb",
+      "year": 2025,
+      "category": "Domotique"
+    },
+    {
+      "slug": "reolink-r340b",
+      "title": "Reolink R340B",
+      "image": "https://home-cdn.reolink.us/wp-content/uploads/2024/10/100127511728523671.949.jpg.webp",
+      "url": "https://aylabs.fr/produit/reolink-r340b",
+      "year": 2025,
+      "category": "Domotique"
+    },
+    {
+      "slug": "aqara-g4",
+      "title": "Sonnette Aqara G4",
+      "image": "https://cdn2.domadoo.fr/24681-large_default/aqara-sonnette-video-intelligente-wi-fi-aqara-video-doorbell-g4-svd-c03.jpg",
+      "url": "https://aylabs.fr/produit/aqara-g4",
+      "year": 2025,
+      "category": "Domotique"
+    },
+    {
+      "slug": "switchbot-air-table",
+      "title": "SwitchBot Air Purifier avec Table",
+      "image": "https://eu.switch-bot.com/cdn/shop/files/Air_Purifier_Global_Amazon_Images_1600x1600__1x_168bd13b-5fe5-4d8f-8f30-ecad3b250088.png?v=1741055701",
+      "url": "https://aylabs.fr/produit/switchbot-air-table",
+      "year": 2025,
+      "category": "Domotique"
+    },
+    {
+      "slug": "nodon-stph-4-1-00",
+      "title": "NodOn STPH-4-1-00",
+      "image": "https://cdn2.domadoo.fr/31863-large_default/nodon-capteur-de-temperature-et-humidite-zigbee-panneau-solaire-stph-4-1-00.jpg",
+      "url": "https://aylabs.fr/produit/nodon-stph-4-1-00",
+      "year": 2025,
+      "category": "Domotique"
+    },
+    {
+      "slug": "heiman-hs1cge",
+      "title": "Détecteur de gaz HEIMAN HS1CG-E",
+      "image": "https://cdn1.domadoo.fr/19115-large_default/heiman-capteur-de-gaz-zigbee-30.jpg",
+      "url": "https://aylabs.fr/produit/heiman-hs1cge",
+      "year": 2025,
+      "category": "Domotique"
+    },
+    {
+      "slug": "nuki-smart-lock-pro-4",
+      "title": "Nuki Smart Lock Pro 4e Génération",
+      "image": "https://cdn1.domadoo.fr/28363-large_default/nuki-serrure-connectee-btwi-fi-nuki-smart-lock-pro-4e-gen-blanc.jpg",
+      "url": "https://aylabs.fr/produit/nuki-smart-lock-pro-4",
+      "year": 2025,
+      "category": "Domotique"
+    },
+    {
+      "slug": "slzb-06m",
+      "title": "SLZB-06M",
+      "image": "https://m.media-amazon.com/images/I/31r1OPFw5BL.jpg",
+      "url": "https://aylabs.fr/produit/slzb-06m",
+      "year": 2025,
+      "category": "Domotique"
+    },
+    {
+      "slug": "sky-connect",
+      "title": "Dongle Zigbee Sky Connect",
+      "image": "https://cdn2.domadoo.fr/30824-large_default/nabu-casa-dongle-usb-zigbee-30-connect-zbt-1-pour-home-assistant.jpg",
+      "url": "https://aylabs.fr/produit/sky-connect",
+      "year": 2024,
+      "category": "Domotique"
+    },
+    {
+      "slug": "ns-panel-pro-120",
+      "title": "Sonoff NSPanel Pro 120",
+      "image": "https://cdn1.domadoo.fr/30912-large_default/sonoff-panneau-de-controle-pour-maison-intelligente-nspanel-pro-gris-clair.jpg",
+      "url": "https://aylabs.fr/produit/ns-panel-pro-120",
+      "year": 2024,
+      "category": "Domotique"
+    },
+    {
+      "slug": "sonoff-zigbee-3e",
+      "title": "Dongle Sonoff Zigbee 3E",
+      "image": "https://cdn1.domadoo.fr/22637-large_default/sonoff-cle-usb-zigbee-30-antenne-externe-v2.jpg",
+      "url": "https://aylabs.fr/produit/sonoff-zigbee-3e",
+      "year": 2024,
+      "category": "Domotique"
+    },
+    {
+      "slug": "deco-be68",
+      "title": "DECO BE68",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/611BgMRW0HL._AC_SL1500_.jpg",
+      "url": "https://aylabs.fr/produit/deco-be68",
+      "year": 2026,
+      "category": "Réseau"
+    },
+    {
+      "slug": "minix-z350-0db",
+      "title": "Minix NEO Z350-0dB",
+      "image": "https://m.media-amazon.com/images/I/61LcgJYyHlL._AC_SL1500_.jpg",
+      "url": "https://aylabs.fr/produit/minix-z350-0db",
+      "year": 2025,
+      "category": "Homelab"
+    },
+    {
+      "slug": "tp-link-tlsg2210p",
+      "title": "Switch TP-LINK Omada TL-SG2210P",
+      "image": "https://m.media-amazon.com/images/I/41aRi2Xsp0L._AC_SL1000_.jpg",
+      "url": "https://aylabs.fr/produit/tp-link-tlsg2210p",
+      "year": 2025,
+      "category": "Homelab"
+    },
+    {
+      "slug": "synology-nas-ds923plus",
+      "title": "Synology DS923+",
+      "image": "https://m.media-amazon.com/images/I/51+Rtkd7JcL._AC_SL1044_.jpg",
+      "url": "https://aylabs.fr/produit/synology-nas-ds923plus",
+      "year": 2024,
+      "category": "Homelab"
+    },
+    {
+      "slug": "eaton-3s-700-fr",
+      "title": "Eaton 3S 700 FR",
+      "image": "https://m.media-amazon.com/images/I/71xFrKYCE1L._AC_SL1500_.jpg",
+      "url": "https://aylabs.fr/produit/eaton-3s-700-fr",
+      "year": 2024,
+      "category": "Homelab"
+    },
+    {
+      "slug": "beelink-mini-s12-pro",
+      "title": "Beelink Mini S12 Pro",
+      "image": "https://m.media-amazon.com/images/I/71DNBYaKkWL._AC_SL1500_.jpg",
+      "url": "https://aylabs.fr/produit/beelink-mini-s12-pro",
+      "year": 2024,
+      "category": "Homelab"
+    },
+    {
+      "slug": "terramaster-f4-425-plus",
+      "title": "TerraMaster F4-425 Plus",
+      "image": "https://m.media-amazon.com/images/I/41UvihGfohL._AC_SL1500_.jpg",
+      "url": "https://aylabs.fr/produit/terramaster-f4-425-plus",
+      "year": 2026,
+      "category": "Homelab"
+    },
+    {
+      "slug": "ugreen-dxp4800plus",
+      "title": "UGREEN DXP 4800 PLUS",
+      "image": "https://nas-fr.ugreen.com/cdn/shop/files/DXP4800_Plus.799.png?v=1756158751&width=1445",
+      "url": "https://aylabs.fr/produit/ugreen-dxp4800plus",
+      "year": 2026,
+      "category": "Homelab"
+    },
+    {
+      "slug": "elegoo-centauri-carbon",
+      "title": "Elegoo Centauri Carbon",
+      "image": "https://eu.elegoo.com/cdn/shop/files/CC--1-Frontview-Badge_3_a0377f40-849f-4015-906b-b05eaf7393aa.jpg",
+      "url": "https://aylabs.fr/produit/elegoo-centauri-carbon",
+      "year": 2025,
+      "category": "Impression 3D"
+    },
+    {
+      "slug": "ugreen-dh2300",
+      "title": "UGREEN DH2300",
+      "image": "https://m.media-amazon.com/images/I/51lqAb-tviL._AC_SL1500_.jpg",
+      "url": "https://aylabs.fr/produit/ugreen-dh2300",
+      "year": 2025,
+      "category": "Homelab"
+    },
+    {
+      "slug": "kobra-s1-combo",
+      "title": "Anycubic Kobra S1 Combo",
+      "image": "https://www.polyfab3d.fr/10891-large_default/anycubic-kobra-s1-combo.jpg",
+      "url": "https://aylabs.fr/produit/kobra-s1-combo",
+      "year": 2025,
+      "category": "Impression 3D"
+    },
+    {
+      "slug": "bambulab-a1-combo",
+      "title": "BambuLab A1 Combo",
+      "image": "https://store.bblcdn.eu/s8/default/d89b4c9314504dccafe18818c4b76f42/20241218-105022.jpg",
+      "url": "https://aylabs.fr/produit/bambulab-a1-combo",
+      "year": 2025,
+      "category": "Impression 3D"
+    },
+    {
+      "slug": "home-assistant-green",
+      "title": "Home Assistant Green",
+      "image": "https://cdn2.domadoo.fr/29007-large_default/nabu-casa-box-domotique-home-assistant-green.jpg",
+      "url": "https://aylabs.fr/produit/home-assistant-green",
+      "year": 2024,
+      "category": "Domotique"
+    },
+    {
+      "slug": "sonoff-s61s-outdoor",
+      "title": "Sonoff S61S Outdoor",
+      "image": "https://cdn2.domadoo.fr/44597-large_default/sonoff-s61s-prise-exterieure-matter-over-wifi-ip44-mesure-conso.jpg",
+      "url": "https://aylabs.fr/produit/sonoff-s61s-outdoor",
+      "year": null,
+      "category": "Domotique"
+    },
+    {
+      "slug": "oakley-meta-hstn",
+      "title": "Oakley Meta HSTN",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF9DQTUMuFyiFHVWJ9LHnI0l6hohpzfpYqQRaSsPdXUQ&s=10",
+      "url": "https://aylabs.fr/produit/oakley-meta-hstn",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "libernovo-maxis-electric",
+      "title": "LiberNovo Maxis Electric",
+      "image": "https://fr.libernovo.com/cdn/shop/files/SE_01e4baa9-9c02-4900-9d0f-5c99858c2ba2_1440x.png?v=1781540190",
+      "url": "https://aylabs.fr/produit/libernovo-maxis-electric",
+      "year": 2026,
+      "category": "Périphériques"
+    },
+    {
+      "slug": "heiman-hs1sa-e",
+      "title": "Détecteur de fumée HEIMAN HS1SA-E",
+      "image": "https://cdn2.domadoo.fr/51366-large_default/heiman-detecteur-de-fumee-intelligent-zigbee-30-certifie-en14604.jpg",
+      "url": "https://aylabs.fr/produit/heiman-hs1sa-e",
+      "year": 2026,
+      "category": "Domotique"
+    },
+    {
+      "slug": "station-de-base-x-sense",
+      "title": "Station de base X-SENSE",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41SL1rb0cGL._AC_SL1500_.jpg",
+      "url": "https://aylabs.fr/produit/station-de-base-x-sense",
+      "year": 2026,
+      "category": "Domotique"
+    }
+  ]
+}
