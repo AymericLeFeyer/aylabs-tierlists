@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "title": "Tier list 2025",
+  "period": "12-2025",
+  "exportedAt": "2025-12-31T00:00:00.000Z",
+  "note": "Reconstituée à partir de la capture de la vidéo 2025. Les produits sans fiche sur aylabs.fr n'ont ni image ni lien.",
+  "boards": [
+    {
+      "name": "Domotique",
+      "rows": [
+        {
+          "label": "S",
+          "color": "#b80f0f",
+          "items": [
+            {
+              "slug": "frient-keyboard",
+              "title": "Frient Clavier d'alarme",
+              "image": "https://cdn1.domadoo.fr/16853-large_default/frient-clavier-a-codes-intelligent-zigbee-30-lecteur-rfid-keyzb-110.jpg",
+              "url": "https://aylabs.fr/produit/frient-keyboard",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "nuki-smart-lock-pro-4",
+              "title": "Nuki Smart Lock Pro 4e Génération",
+              "image": "https://cdn1.domadoo.fr/28363-large_default/nuki-serrure-connectee-btwi-fi-nuki-smart-lock-pro-4e-gen-blanc.jpg",
+              "url": "https://aylabs.fr/produit/nuki-smart-lock-pro-4",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": null,
+              "title": "Reolink Doorbell",
+              "image": null,
+              "url": null,
+              "year": null,
+              "category": "Domotique"
+            },
+            {
+              "slug": "loratap-sc500zb",
+              "title": "LoraTap SC500ZB",
+              "image": "https://m.media-amazon.com/images/I/61mGeyaFeEL._SL1500_.jpg",
+              "url": "https://aylabs.fr/produit/loratap-sc500zb",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "ikea-inspelning",
+              "title": "IKEA INSPELNING",
+              "image": "https://www.ikea.com/fr/fr/images/products/inspelning-fiche-connecte-compteur-denergie__1244742_pe921269_s5.jpg",
+              "url": "https://aylabs.fr/produit/ikea-inspelning",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "lixee-z-linky",
+              "title": "Lixee ZLinky V2",
+              "image": "https://cdn2.domadoo.fr/30796-large_default/lixee-module-tic-vers-zigbee-30-pour-compteur-linky-v2-v4000-0014.jpg",
+              "url": "https://aylabs.fr/produit/lixee-z-linky",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": null,
+              "title": "Frient détecteur de fumée",
+              "image": null,
+              "url": null,
+              "year": null,
+              "category": "Domotique"
+            },
+            {
+              "slug": "roller-shade-driver-e1",
+              "title": "Roller Shade Driver E1",
+              "image": "https://cdn1.domadoo.fr/19199-large_default/aqara-motorisation-intelligente-pour-store-enrouleur-a-chainette-zigbee-30-znjlbl01lm.jpg",
+              "url": "https://aylabs.fr/produit/roller-shade-driver-e1",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": "slzb-06m",
+              "title": "SLZB-06M",
+              "image": "https://m.media-amazon.com/images/I/31r1OPFw5BL.jpg",
+              "url": "https://aylabs.fr/produit/slzb-06m",
+              "year": 2025,
+              "category": "Domotique"
+            }
+          ]
+        },
+        {
+          "label": "A",
+          "color": "#d23737",
+          "items": [
+            {
+              "slug": null,
+              "title": "Hue Bulb",
+              "image": null,
+              "url": null,
+              "year": null,
+              "category": "Domotique"
+            },
+            {
+              "slug": null,
+              "title": "Hue Strip",
+              "image": null,
+              "url": null,
+              "year": null,
+              "category": "Domotique"
+            },
+            {
+              "slug": null,
+              "title": "Aqara Cube MFKZQ01LM",
+              "image": null,
+              "url": null,
+              "year": null,
+              "category": "Domotique"
+            },
+            {
+              "slug": null,
+              "title": "Heiman CO HS1CA-E",
+              "image": null,
+              "url": null,
+              "year": null,
+              "category": "Domotique"
+            },
+            {
+              "slug": "heiman-hs1cge",
+              "title": "Détecteur de gaz HEIMAN HS1CG-E",
+              "image": "https://cdn1.domadoo.fr/19115-large_default/heiman-capteur-de-gaz-zigbee-30.jpg",
+              "url": "https://aylabs.fr/produit/heiman-hs1cge",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "zb-mini-l2",
+              "title": "ZB Mini L2",
+              "image": "https://cdn1.domadoo.fr/28055-large_default/sonoff-2x-commutateurs-intelligents-sans-neutre.jpg",
+              "url": "https://aylabs.fr/produit/zb-mini-l2",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": "reolink-e1-zoom",
+              "title": "Reolink E1 Zoom",
+              "image": "https://home-cdn.reolink.us/wp-content/assets/2019/10/e1-zoom-400.png",
+              "url": "https://aylabs.fr/produit/reolink-e1-zoom",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": null,
+              "title": "Hue Dimmer Switch",
+              "image": null,
+              "url": null,
+              "year": null,
+              "category": "Domotique"
+            },
+            {
+              "slug": "owon-pc321z",
+              "title": "Owon PC-321-Z",
+              "image": "https://cdn1.domadoo.fr/23291-large_default/owon-compteur-de-consommation-electrique-zigbee-ha-monophasetri.jpg",
+              "url": "https://aylabs.fr/produit/owon-pc321z",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": null,
+              "title": "Aqara bouton WXKG01LM",
+              "image": null,
+              "url": null,
+              "year": null,
+              "category": "Domotique"
+            },
+            {
+              "slug": "nodon-sem-4-1-00",
+              "title": "NodOn SEM-4-1-00",
+              "image": "https://cdn2.domadoo.fr/33675-large_default/nodon-compteur-denergie-zigbee-sem-4-1-00.jpg",
+              "url": "https://aylabs.fr/produit/nodon-sem-4-1-00",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "nodon-fil-pilote",
+              "title": "NodOn Module Chauffage Fil Pilote",
+              "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/712zlObWflL._AC_SL1500_.jpg",
+              "url": "https://aylabs.fr/produit/nodon-fil-pilote",
+              "year": 2024,
+              "category": "Domotique"
+            }
+          ]
+        },
+        {
+          "label": "B",
+          "color": "#c8880e",
+          "items": [
+            {
+              "slug": "snzb-06p",
+              "title": "Détecteur de présence SNZB-06P",
+              "image": "https://cdn2.domadoo.fr/27435-large_default/sonoff-capteur-de-presence-humaine-zigbee-30-technologie-radar.jpg",
+              "url": "https://aylabs.fr/produit/snzb-06p",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "aqara-g4",
+              "title": "Sonnette Aqara G4",
+              "image": "https://cdn2.domadoo.fr/24681-large_default/aqara-sonnette-video-intelligente-wi-fi-aqara-video-doorbell-g4-svd-c03.jpg",
+              "url": "https://aylabs.fr/produit/aqara-g4",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "ikea-badring",
+              "title": "IKEA BADRING",
+              "image": "https://www.ikea.com/sg/en/images/products/badring-water-leakage-sensor-smart__1209600_pe909550_s5.jpg",
+              "url": "https://aylabs.fr/produit/ikea-badring",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": "snzb-04p",
+              "title": "Détecteur d’ouverture SNZB-04P",
+              "image": "https://cdn1.domadoo.fr/30332-large_default/sonoff-capteur-de-porte-ou-fenetre-zigbee-30-snzb-04p.jpg",
+              "url": "https://aylabs.fr/produit/snzb-04p",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": "ns-panel-pro-120",
+              "title": "Sonoff NSPanel Pro 120",
+              "image": "https://cdn1.domadoo.fr/30912-large_default/sonoff-panneau-de-controle-pour-maison-intelligente-nspanel-pro-gris-clair.jpg",
+              "url": "https://aylabs.fr/produit/ns-panel-pro-120",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": "aqara-wsdcgq11lm",
+              "title": "Aqara capteur de température et d’humidité",
+              "image": "https://cdn2.domadoo.fr/11447-large_default/aqara-capteur-de-temperature-et-d-humidite-zigbee-wsdcgq11lm.jpg",
+              "url": "https://aylabs.fr/produit/aqara-wsdcgq11lm",
+              "year": 2026,
+              "category": "Domotique"
+            },
+            {
+              "slug": "snzb-02d",
+              "title": "Capteur de température SNZB-02D",
+              "image": "https://cdn1.domadoo.fr/25146-large_default/sonoff-capteur-de-temperature-et-d-humidite-zigbee-30-avec-ecran.jpg",
+              "url": "https://aylabs.fr/produit/snzb-02d",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "sonoff-zigbee-3e",
+              "title": "Dongle Sonoff Zigbee 3E",
+              "image": "https://cdn1.domadoo.fr/22637-large_default/sonoff-cle-usb-zigbee-30-antenne-externe-v2.jpg",
+              "url": "https://aylabs.fr/produit/sonoff-zigbee-3e",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": "sonoff-trvzb",
+              "title": "Sonoff Valve thermostatique de radiateur Zigbee TRVZB",
+              "image": "https://sonoff.tech/cdn/shop/files/TRV.png?v=1751008560&width=800",
+              "url": "https://aylabs.fr/produit/sonoff-trvzb",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "nodon-stph-4-1-00",
+              "title": "NodOn STPH-4-1-00",
+              "image": "https://cdn2.domadoo.fr/31863-large_default/nodon-capteur-de-temperature-et-humidite-zigbee-panneau-solaire-stph-4-1-00.jpg",
+              "url": "https://aylabs.fr/produit/nodon-stph-4-1-00",
+              "year": 2025,
+              "category": "Domotique"
+            },
+            {
+              "slug": "switchbot-air-table",
+              "title": "SwitchBot Air Purifier avec Table",
+              "image": "https://eu.switch-bot.com/cdn/shop/files/Air_Purifier_Global_Amazon_Images_1600x1600__1x_168bd13b-5fe5-4d8f-8f30-ecad3b250088.png?v=1741055701",
+              "url": "https://aylabs.fr/produit/switchbot-air-table",
+              "year": 2025,
+              "category": "Domotique"
+            }
+          ]
+        },
+        {
+          "label": "C",
+          "color": "#5cb82c",
+          "items": [
+            {
+              "slug": "nous-a1z",
+              "title": "Prise NOUS A1Z",
+              "image": "https://cdn1.domadoo.fr/21121-large_default/nous-prise-intelligente-zigbee-30-mesure-de-consommation.jpg",
+              "url": "https://aylabs.fr/produit/nous-a1z",
+              "year": 2024,
+              "category": "Domotique"
+            },
+            {
+              "slug": null,
+              "title": "Aqara détecteur de mouvement RTCGQ01LM",
+              "image": null,
+              "url": null,
+              "year": null,
+              "category": "Domotique"
+            },
+            {
+              "slug": null,
+              "title": "Aqara détecteur d'ouverture MCCGQ01LM",
+              "image": null,
+              "url": null,
+              "year": null,
+              "category": "Domotique"
+            },
+            {
+              "slug": null,
+              "title": "Aqara détecteur d'ouverture MCCGQ11LM",
+              "image": null,
+              "url": null,
+              "year": null,
+              "category": "Domotique"
+            },
+            {
+              "slug": "snzb-02",
+              "title": "Capteur de température SNZB-02",
+              "image": "https://cdn2.domadoo.fr/15349-large_default/sonoff-capteur-de-temperature-et-d-humidite-zigbee-30-snzb-02.jpg",
+              "url": "https://aylabs.fr/produit/snzb-02",
+              "year": 2026,
+              "category": "Domotique"
+            }
+          ]
+        },
+        {
+          "label": "D",
+          "color": "#3f9a22",
+          "items": [
+            {
+              "slug": null,
+              "title": "Aqara capteur de vibration",
+              "image": null,
+              "url": null,
+              "year": null,
+              "category": "Domotique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Homelab",
+      "rows": []
+    }
+  ],
+  "excluded": []
+}
