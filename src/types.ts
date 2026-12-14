@@ -11,7 +11,8 @@ export interface Product {
 }
 
 export interface Row { id: string; label: string; color: string; items: string[] }
-export interface Board { id: string; name: string; rows: Row[] }
+/** `hidden` : produits non concernés par cet onglet, retirés de sa réserve (pas de l'autre onglet). */
+export interface Board { id: string; name: string; rows: Row[]; hidden: string[] }
 
 /** Le classement en cours, enregistré dans state.json. */
 export interface TierState {

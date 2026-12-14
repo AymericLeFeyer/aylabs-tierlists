@@ -15,7 +15,7 @@ const DEFAULT_ROWS = [
 ];
 export const uid = () => Math.random().toString(36).slice(2, 9);
 export const freshRows = (): Row[] => DEFAULT_ROWS.map((r) => ({ ...r, id: uid(), items: [] }));
-const freshBoard = (name: string): Board => ({ id: uid(), name, rows: freshRows() });
+const freshBoard = (name: string): Board => ({ id: uid(), name, rows: freshRows(), hidden: [] });
 export const boardSlug = (name: string) => name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 const initialState = (): TierState => ({
@@ -31,8 +31,9 @@ const initialState = (): TierState => ({
 function migrate(saved: Partial<TierState> & { rows?: Row[] }): Partial<TierState> {
   if (saved.rows && !saved.boards) {
     const { rows, ...rest } = saved;
-    return { ...rest, boards: [{ id: uid(), name: BOARD_NAMES[0], rows }, freshBoard(BOARD_NAMES[1])] };
+    saved = { ...rest, boards: [{ id: uid(), name: BOARD_NAMES[0], rows, hidden: [] }, freshBoard(BOARD_NAMES[1])] };
   }
+  saved.boards?.forEach((b) => { b.hidden ??= []; });
   return saved;
 }
 
@@ -50,7 +51,11 @@ const json = async <T,>(url: string): Promise<T> => {
 };
 
 /** Où lâcher un produit. */
-export type Target = { kind: 'row'; boardId: string; rowId: string; index: number } | { kind: 'pool' } | { kind: 'excluded' };
+export type Target =
+  | { kind: 'row'; boardId: string; rowId: string; index: number }
+  | { kind: 'pool' }
+  | { kind: 'excluded' }
+  | { kind: 'hidden'; boardId: string };
 
 interface Store {
   products: Product[];
@@ -107,9 +112,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const move = useCallback((slug: string, target: Target) => update((s) => {
-    for (const b of s.boards) for (const r of b.rows) r.items = r.items.filter((x) => x !== slug);
+    // un produit n'est qu'à un endroit : une ligne, la réserve, les écartés ou les masqués d'un onglet
+    for (const b of s.boards) {
+      for (const r of b.rows) r.items = r.items.filter((x) => x !== slug);
+      b.hidden = b.hidden.filter((x) => x !== slug);
+    }
     s.excluded = s.excluded.filter((x) => x !== slug);
     if (target.kind === 'excluded') s.excluded.push(slug);
+    if (target.kind === 'hidden') s.boards.find((b) => b.id === target.boardId)?.hidden.push(slug);
     if (target.kind === 'row') s.boards.find((b) => b.id === target.boardId)?.rows.find((r) => r.id === target.rowId)?.items.splice(target.index, 0, slug);
   }), [update]);
 

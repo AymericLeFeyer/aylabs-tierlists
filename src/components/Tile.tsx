@@ -6,7 +6,7 @@ import type { TileItem } from '../types';
 
 export interface TileAction { icon: ReactNode; title: string; run: () => void; tone?: 'bad' | 'hud' }
 
-export function Tile({ item, draggable = false, action }: { item: TileItem; draggable?: boolean; action?: TileAction }) {
+export function Tile({ item, draggable = false, actions = [] }: { item: TileItem; draggable?: boolean; actions?: TileAction[] }) {
   const { state, drag, setDrag } = useStore();
   const [broken, setBroken] = useState(false);
   const dragging = draggable && drag.slug === item.slug;
@@ -37,13 +37,17 @@ export function Tile({ item, draggable = false, action }: { item: TileItem; drag
       {state.showYears && item.year && (
         <span className="num pointer-events-none absolute left-1 top-1 rounded bg-bg/85 px-1 text-[10px] text-hud">{item.year}</span>
       )}
-      {action && (
-        <button type="button" title={action.title}
-          onClick={(e) => { e.preventDefault(); e.stopPropagation(); action.run(); }}
-          className={cx('absolute right-1 top-1 hidden h-5 w-5 place-items-center rounded bg-bg/85 text-text group-hover:grid',
-            action.tone === 'hud' ? 'hover:bg-hud hover:text-bg' : 'hover:bg-bad hover:text-white')}>
-          {action.icon}
-        </button>
+      {actions.length > 0 && (
+        <div className="absolute right-1 top-1 hidden gap-0.5 group-hover:flex">
+          {actions.map((action) => (
+            <button key={action.title} type="button" title={action.title}
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); action.run(); }}
+              className={cx('grid h-5 w-5 place-items-center rounded bg-bg/85 text-text',
+                action.tone === 'hud' ? 'hover:bg-hud hover:text-bg' : 'hover:bg-bad hover:text-white')}>
+              {action.icon}
+            </button>
+          ))}
+        </div>
       )}
       {state.showNames && <span className="mt-1 line-clamp-2 text-[11px] leading-tight text-muted">{item.title}</span>}
     </Tag>

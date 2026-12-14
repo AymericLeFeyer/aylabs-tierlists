@@ -48,7 +48,7 @@ export function EditableRows({ board }: { board: Board }) {
           <DropZone id={`row:${row.id}`} ordered target={(index) => ({ kind: 'row', boardId: board.id, rowId: row.id, index })} className="flex-1 bg-panel-2/40 p-1.5">
             {row.items.map((slug) => {
               const p = bySlug.get(slug);
-              return p ? <Tile key={slug} item={p} draggable action={{ icon: <X size={12} />, title: 'Écarter ce produit (je n\'en parle pas)', run: () => move(slug, { kind: 'excluded' }) }} /> : null;
+              return p ? <Tile key={slug} item={p} draggable actions={[{ icon: <X size={12} />, title: 'Écarter ce produit (je n\'en parle pas)', run: () => move(slug, { kind: 'excluded' }) }]} /> : null;
             })}
           </DropZone>
         </div>

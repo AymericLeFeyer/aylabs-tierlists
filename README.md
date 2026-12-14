@@ -16,7 +16,7 @@ L'ancienne version sans framework reste servie sur `/v1/` (dossier `legacy/`), p
 
 - Deux onglets dans la barre latérale, **Domotique** et **Homelab** : chaque produit est rangé dans l'un ou l'autre.
 - Glisser-déposer entre les lignes, la réserve (groupée par année, filtrable par catégorie) et les écartés.
-- Clic sur un produit : sa fiche sur aylabs.fr. ✕ : l'écarter (pas abordé dans la vidéo), ↺ pour le reprendre.
+- Clic sur un produit : sa fiche sur aylabs.fr. Œil barré : le masquer dans cet onglet seulement (pas concerné, il reste proposé dans l'autre) ; filtrer puis « Masquer les N » masque d'un coup. ✕ : l'écarter des deux onglets.
 - Clic sur le nom d'une ligne pour le renommer ; au survol de l'étiquette : couleur, monter, descendre, supprimer.
 - Le travail en cours est enregistré dans `state.json` (ignoré par Git).
 
